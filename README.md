@@ -23,7 +23,6 @@ estima o adicional.
 Não há build nem backend. Basta servir a pasta como arquivos estáticos:
 
 ```bash
-cd aliquota-sn
 python -m http.server 8765
 ```
 
@@ -65,7 +64,7 @@ worker; por isso o servidor local é o caminho recomendado.
 | Período de apuração | Tabela |
 | --- | --- |
 | Até 2026 | LC 123/2006, Anexos I a V |
-| 2027 e 2028 | LC 214/2025, com CBS e IBS na partilha |
+| 2027 e 2028 | Resolução CGSN 196/2026, com CBS e IBS na partilha |
 | 2029 em diante | Ainda não incluído — a ferramenta mostra um aviso |
 
 Em 2027–2028, o modo **Simples híbrido** separa a parcela que permanece no DAS

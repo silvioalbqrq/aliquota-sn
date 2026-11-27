@@ -469,6 +469,7 @@ button, input, select { font: inherit; color: inherit; }
   background: #fff; color: var(--navy); border: 1px solid var(--line);
 }
 .tab-ano:hover { border-color: #94a3b8; }
+.tab-ano:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .tab-ano.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
 .alerta {

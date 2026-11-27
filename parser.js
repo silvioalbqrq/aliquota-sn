@@ -66,8 +66,9 @@
       if (linhas[i].indexOf('(RBT12p)') < 0) continue;
       var ns = numeros(linhas[i]);
       if (ns.length) return ns[ns.length - 1];
+      /* a linha deste rótulo também começa com "(RBT12p)"? então não é a RBT12 */
       for (var j = i - 1; j > indiceRBT12 && j >= 0; j--) {
-        if (/Receita bruta acumulada/i.test(linhas[j])) return null;
+        if (/Receita bruta acumulada/i.test(linhas[j]) && linhas[j].indexOf('(RBT12p)') < 0) return null;
         ns = numeros(linhas[j]);
         if (ns.length) return ns[ns.length - 1];
       }
@@ -83,7 +84,9 @@
     if (/anexo\s+iii\b/.test(d)) return 'III';
     if (/anexo\s+ii\b/.test(d)) return 'II';
     if (/anexo\s+i\b/.test(d)) return 'I';
-    if (/sujeitos?\s+ao\s+fator/.test(d) && !/n[ãa]o\s+sujeitos?/.test(d)) return fatorAnexo || 'III';
+    /* A descrição "Sujeitos ao fator r" não diz o anexo: quem decide é o Fator r
+       impresso no cabeçalho. Sem ele, não adivinha o anexo. */
+    if (/sujeitos?\s+ao\s+fator/.test(d) && !/n[ãa]o\s+sujeitos?/.test(d)) return fatorAnexo || null;
     if (/revenda de mercadorias|com[ée]rcio/.test(d)) return 'I';
     if (/ind[uú]stria|industrializa/.test(d)) return 'II';
     if (/loca[cç][aã]o de bens m[óo]veis/.test(d)) return 'III';
@@ -159,16 +162,17 @@
       var valorReceita = (partes[1] || '').match(/^([\d.]+,\d{2})/);
       var receita = valorReceita ? numero(valorReceita[1]) : null;
 
+      /* Os rótulos vêm numa linha ("IRPJ CSLL ... ISS Total") e os 9 valores na
+         seguinte — ou cada valor na sua própria linha (PDF que não agrupa o texto). */
       var totalDAS = null;
-      var linhasBloco = bloco.split('\n');
-      for (var i = 0; i < linhasBloco.length; i++) {
-        if (!/IRPJ\s+CSLL\s+COFINS/i.test(linhasBloco[i])) continue;
-        var ns = numeros(linhasBloco[i]);
-        if (ns.length >= 9) { totalDAS = ns[8]; break; }
-        for (var j = i + 1; j < Math.min(i + 4, linhasBloco.length); j++) {
-          ns = numeros(linhasBloco[j]);
-          if (ns.length >= 9) { totalDAS = ns[8]; break; }
+      var linhasBloco = bloco.split('\n').map(limparLinha).filter(function (l) { return l; });
+      for (var k = 0; k < linhasBloco.length; k++) {
+        if (linhasBloco[k].indexOf('IRPJ') < 0) continue;
+        var ns = numeros(linhasBloco[k]);
+        for (var j = k + 1; j < linhasBloco.length && ns.length < 9; j++) {
+          ns = ns.concat(numeros(linhasBloco[j]));
         }
+        if (ns.length === 9) totalDAS = ns[8];
         break;
       }
 

@@ -595,7 +595,7 @@
       var texto = await PGDAS.extrairPDF(arquivo);
       var dados = PGDAS.parseTexto(texto);
 
-      if (dados.erro) { renderErro(dados.erro); return; }
+      if (dados.erro) { estado.hibridoPDF = false; estado.anoCalculo = null; renderErro(dados.erro); return; }
 
       estado.dados = dados;
       estado.anexos = {};
@@ -831,6 +831,8 @@
       if (!abaAno) return;
       estado.anoCalculo = Number(abaAno.dataset.ano);
       renderPDF();
+      var nova = $('resultado').querySelector('.tab-ano.is-active');
+      if (nova) nova.focus();
     });
 
     $('resultado').addEventListener('change', function (evento) {

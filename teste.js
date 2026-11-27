@@ -118,6 +118,20 @@ const parseRBT12pVazia = PGDAS.parseTexto(textoRBT12pAntesDoRotulo.replace('126.
 ok(parseRBT12pVazia.rbt12p === null,
   'RBT12p vazia no extrato não reaproveita a RBT12 (lido: ' + parseRBT12pVazia.rbt12p + ')');
 
+const textoDAS = [
+  'Extrato do Simples Nacional',
+  'Período de Apuração (PA): 09/2026',
+  'Valor do Débito por Tributo para a Atividade (R$):',
+  'Prestação de Serviços - Sujeitos ao fator "r"',
+  'Receita Bruta Informada: R$ 2.519,80',
+  'IRPJ CSLL COFINS PIS/Pasep INSS/CPP ICMS IPI ISS Total',
+  '6,05 5,29 19,38 4,20 65,62 0,00 0,00 50,65 151,19',
+  'Informações por Estabelecimento'
+].join('\n');
+const parseDAS = PGDAS.parseTexto(textoDAS);
+ok(parseDAS.atividades.length === 1 && parseDAS.atividades[0].totalDAS === 151.19,
+  'parser lê o Total do DAS (9ª coluna), e não o ISS (lido: ' + (parseDAS.atividades[0] || {}).totalDAS + ')');
+
 console.log('\n== Integridade das tabelas (partilha soma 100%) ==');
 [2026, 2027].forEach(function (ano) {
   const tabelas = TAB.tabelasDoAno(ano);
