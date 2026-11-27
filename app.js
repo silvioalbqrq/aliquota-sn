@@ -7,6 +7,7 @@
     anexos: {},
     hibridoPDF: false,
     completoPDF: false,
+    anoCalculo: null,
     ultimoManual: null
   };
 
@@ -274,7 +275,8 @@
     var d = estado.dados;
     if (!d) { renderVazio('Importe o extrato do PGDAS-D para começar.', 'O PDF é lido no seu navegador e não sai do computador.'); return; }
 
-    if (d.ano > 2028) {
+    var anoCalc = estado.anoCalculo || d.ano; // aba escolhida (2026 ou 2027/2028)
+    if (anoCalc > 2028) {
       renderErro('Este extrato é de ' + d.ano + '. As tabelas de transição a partir de 2029 ainda não estão incluídas nesta versão.');
       return;
     }
@@ -304,6 +306,16 @@
     html +=   '<div class="pa"><span>Período de apuração</span>' + esc(d.pa || '—') + '</div>';
     html += '</div>';
 
+    html += '<div class="tabs-ano" role="tablist" aria-label="Tributos por ano">' +
+      '<button class="tab-ano' + (anoCalc === d.ano ? ' is-active' : '') + '" role="tab" data-ano="' + d.ano + '" aria-selected="' + (anoCalc === d.ano ? 'true' : 'false') + '">' + d.ano + ' — tabela do extrato</button>' +
+      '<button class="tab-ano' + (anoCalc === 2027 ? ' is-active' : '') + '" role="tab" data-ano="2027" aria-selected="' + (anoCalc === 2027 ? 'true' : 'false') + '">2027–2028 — CBS/IBS</button>' +
+      '</div>';
+
+    if (anoCalc !== d.ano) {
+      html += '<div class="alerta alerta-info">' + ICONE_ALERTA_CIRC +
+        '<div><strong>Projeção 2027–2028 (Res. CGSN 196/2026).</strong> PIS/Pasep e COFINS são extintos; a mesma carga passa a CBS (17,95%) e IBS (0,20%). A alíquota nominal não muda.</div></div>';
+    }
+
     html += '<div class="chips">';
     html += chip(dadosBase.primeiraFaixaForcada ? 'Enquadramento' : 'Base de cálculo', dadosBase.primeiraFaixaForcada ? '1ª faixa' : moeda(baseSelecionada), baseNota);
     html += chip('Receita do PA', moeda(d.rpa || 0), 'competência ' + esc(d.pa || '—'));
@@ -324,7 +336,7 @@
 
     html += '<div class="section-mini">';
     html +=   '<div><h3>Alíquota por atividade</h3><p>A alíquota do campo, o ISS efetivo e a carga total, lado a lado.</p></div>';
-    if (d.ano >= 2027) {
+    if (anoCalc >= 2027) {
       html += '<label class="toggle-hibrido"><input type="checkbox" id="hibrido-pdf"' + (estado.hibridoPDF ? ' checked' : '') + '> Simples híbrido</label>';
     }
     html += '<label class="toggle-completo"><input type="checkbox" id="completo-pdf"' + (estado.completoPDF ? ' checked' : '') + '> Relatório completo</label>';
@@ -345,7 +357,7 @@
       var resultado = null;
       if (anexo) {
         resultado = TABELAS.calcular({
-          ano: d.ano,
+          ano: anoCalc,
           anexo: anexo,
           rbt12: dadosBase.rbt12,
           rbt12p: dadosBase.rbt12p,
@@ -443,7 +455,7 @@
 
     html += renderServicoSimulado(d, dadosBase);
 
-    if (estado.hibridoPDF && d.ano >= 2027) {
+    if (estado.hibridoPDF && anoCalc >= 2027) {
       html += '<div class="hibrido-info"><strong>Simples híbrido</strong>A parcela de IBS/CBS mostrada em cada atividade sai do DAS. No regime regular, IBS e CBS são apurados separadamente; o campo da NFS-e deve refletir a carga total.</div>';
     }
 
@@ -588,6 +600,7 @@
       estado.dados = dados;
       estado.anexos = {};
       estado.hibridoPDF = false;
+      estado.anoCalculo = null;
       renderPDF();
     } catch (erro) {
       console.error(erro);
@@ -813,6 +826,13 @@
 
     configurarFormulario();
 
+    $('resultado').addEventListener('click', function (evento) {
+      var abaAno = evento.target.closest('.tab-ano');
+      if (!abaAno) return;
+      estado.anoCalculo = Number(abaAno.dataset.ano);
+      renderPDF();
+    });
+
     $('resultado').addEventListener('change', function (evento) {
       if (evento.target.classList.contains('ativ-anexo')) {
         estado.anexos[Number(evento.target.dataset.idx)] = evento.target.value;
@@ -848,6 +868,7 @@
         estado.anexos = {};
         estado.hibridoPDF = false;
         estado.completoPDF = false;
+        estado.anoCalculo = null;
         renderVazio('Importe o extrato do PGDAS-D para começar.', 'O PDF é lido no seu navegador e não sai do computador.');
       } else if (nome === 'limpar-manual') {
         estado.ultimoManual = null;

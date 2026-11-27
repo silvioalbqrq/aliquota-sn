@@ -462,6 +462,15 @@ button, input, select { font: inherit; color: inherit; }
 .tributos-card-compacto .partilha td:first-child { font-weight: 600; white-space: nowrap; }
 .tributos-nota-compacto { font-size: .52rem; margin-top: 3px; line-height: 1.3; }
 
+.tabs-ano { display: flex; gap: 8px; margin: 14px 0 0; flex-wrap: wrap; }
+.tab-ano {
+  font-family: inherit; font-size: .74rem; font-weight: 700; letter-spacing: .01em;
+  padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  background: #fff; color: var(--navy); border: 1px solid var(--line);
+}
+.tab-ano:hover { border-color: #94a3b8; }
+.tab-ano.is-active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
 .alerta {
   display: flex; gap: 10px; align-items: flex-start;
   background: #fffaeb; border: 1px solid #fedf89; color: #93370d;
@@ -711,5 +720,6 @@ button, input, select { font: inherit; color: inherit; }
   .link-copy, .btn-portal { display: none; }
 
   .hibrido-info, .alerta, .destaque-portal { margin-top: 6px; padding: 6px 9px; }
+  .tabs-ano { display: none; }
   .rodape-nota { margin-top: 8px; padding-top: 6px; }
 }
