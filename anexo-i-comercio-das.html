@@ -374,7 +374,7 @@ tr.atual td:first-child{color:#067a54}
   <div class="wrap">
     <div class="foot">
       <b>DAS:</b> LC 123/2006, arts. 13, 18 e Anexos (LC 155/2016). Efetiva = [(RBT12 × nominal) − PD] ÷ RBT12. Com ST: efetiva × (1 − %ICMS).
-      <b>Crédito NF:</b> art. 23 da LC 123/2006. Adquirente não optante tem direito a crédito de ICMS limitado ao ICMS efetivamente devido no Simples: <b>NF × (efetiva × %ICMS)</b>, só p/ comercialização/industrialização, com destaque na NF (CSOSN 101) e frase no campo complementar. Sem crédito de IPI/PIS/COFINS. 6ª faixa: ICMS recolhido fora do DAS (art. 13-A) — a NF segue a regra estadual de ICMS, não a alíquota do art. 23. Simulação — confira no PGDAS-D.
+      <b>Crédito NF:</b> art. 23 da LC 123/2006. Adquirente não optante tem direito a crédito de ICMS limitado ao ICMS efetivamente devido no Simples: <b>NF × (efetiva × %ICMS)</b>, só p/ comercialização/industrialização, com destaque na NF (CSOSN 101) e frase no campo complementar. Sem crédito de IPI/PIS/COFINS. 6ª faixa: ICMS recolhido fora do DAS (art. 13-A) quando a receita do ano anterior passa de R$ 3.600.000,00 — a empresa continua optante do Simples e o ICMS passa a seguir a regra estadual. Exclusão do Simples só se a receita do ano ultrapassar R$ 4.800.000,00 (art. 3º, II, da LC 123/2006). A NF da 6ª faixa não segue a alíquota do art. 23. Simulação - confira no PGDAS-D.
     </div>
   </div>
 </main>
@@ -417,7 +417,7 @@ function fmtPct(v,dec=5){ return (v*100).toLocaleString("pt-BR",{minimumFraction
 function fmtNum(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function maskNum(el){
   const d=el.value.replace(/\D/g,"");
-  const n=Math.min(parseInt(d,10)||0,480000000); // teto R$ 4,8 mi
+  const n=parseInt(d,10)||0;
   el.value=d?(n/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):"";
   el.dataset.real=String(n/100); // estado do campo; não relê a máscara
 }
@@ -495,7 +495,7 @@ function calcular(){
   }
   const idx=faixaDe(rbt);
   if(idx<0){
-    bloquear("RBT12 acima de R$ 4.800.000,00: a empresa está fora do Simples Nacional e não há DAS a calcular. Confira o valor.");
+    bloquear("RBT12 acima de R$ 4.800.000,00: receita bruta do ano-calendário ultrapassa o limite do Simples Nacional, o que gera exclusão do regime (art. 3º, II, da LC 123/2006), com efeitos conforme o art. 16 (em regra, a partir de 1º de janeiro do ano-calendário seguinte; em início de atividade, conforme o art. 3º, §2º). Não há DAS de Anexo I a calcular para este período. Até R$ 4.800.000,00, inclusive na 6ª faixa, a empresa é optante e só o ICMS fica fora do DAS (art. 13-A).");
     $("rbt12").setAttribute("aria-invalid","true"); return;
   }
   const f=FAIXAS[idx];
@@ -537,7 +537,7 @@ function calcular(){
     $("obsNF").textContent="";
     btn.disabled=true;
     $("credAviso").textContent = f.rep.ICMS===0
-      ? "6ª faixa: ICMS recolhido fora do DAS (art. 13-A). A NF segue a regra estadual de ICMS — não use a alíquota do art. 23."
+      ? "6ª faixa: ICMS recolhido fora do DAS (art. 13-A), conforme a regra estadual. A empresa continua optante do Simples — a NF não segue a alíquota do art. 23."
       : vendaST
         ? "Venda com ICMS/ST: o ICMS não é devido no DAS nesta operação — sem crédito do art. 23."
         : "Informe o valor da NF para calcular o crédito.";
