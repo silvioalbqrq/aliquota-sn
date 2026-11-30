@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anexo I — Comércio · DAS e crédito de ICMS | Simples Nacional</title>
+<meta name="description" content="Calcule o DAS do comércio (Anexo I do Simples Nacional), a repartição dos tributos e o crédito de ICMS da nota fiscal previsto no art. 23 da LC 123/2006.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b1f3a'/><path d='M10.5 12.5h11v9.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/><path d='M13 12.5V11a3 3 0 0 1 6 0v1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/><path d='M16 21.5v-5M13.9 18.4 16 16.3l2.1 2.1' fill='none' stroke='%2334d399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#12325c;
+  --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#eaf1fe;
+  --emerald:#0f9f6e; --emerald-light:#34d399; --emerald-soft:#e7f7f1;
+  --ink:#152033; --muted:#5f6f85; --line:#dfe7f1; --bg:#f4f7fb; --card:#ffffff;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,37,68,.04),0 14px 34px -14px rgba(15,37,68,.16);
+  --shadow-sm:0 1px 2px rgba(15,37,68,.06);
+  --font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--navy);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(11,31,58,.6)}
+.brand-mark svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-mark svg path:last-child{stroke:var(--emerald-light)}
+.brand-text{font-size:1.02rem;font-weight:500;letter-spacing:-.02em;color:var(--navy)}
+.brand-text strong{font-weight:800}
+.brand-text.small{font-size:.95rem}
+.nav{display:flex;gap:26px}
+.nav a{font-size:.86rem;font-weight:600;color:var(--muted);transition:color .18s}
+.nav a:hover{color:var(--navy)}
+.badge-ano{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);padding:6px 12px;border-radius:999px;white-space:nowrap}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:40px 0 72px;border-radius:0 0 34px 34px;
+  background:
+    radial-gradient(900px 420px at 82% -10%,rgba(52,211,153,.20),transparent 62%),
+    radial-gradient(700px 380px at 8% 4%,rgba(37,99,235,.38),transparent 66%),
+    linear-gradient(135deg,#0a1c35 0%,#102c50 52%,#123a6b 100%);}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 78%);}
+.hero-inner{position:relative;z-index:1}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--emerald-light)}
+.hero .eyebrow{margin-bottom:8px}
+.hero h1{font-size:clamp(1.75rem,3vw,2.3rem);line-height:1.1;letter-spacing:-.035em;font-weight:800;max-width:940px}
+.hero h1 span{color:#a7f3d0}
+.hero-sub{margin-top:10px;max-width:900px;font-size:.92rem;color:rgba(255,255,255,.78)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:14px}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats strong{font-size:1.15rem;font-weight:800;letter-spacing:-.03em}
+.hero-stats span{font-size:.76rem;color:rgba(255,255,255,.62);margin-top:2px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:minmax(0,468px) minmax(0,1fr);gap:24px;align-items:start;
+  margin-top:-58px;margin-bottom:8px;position:relative;z-index:2}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.coluna{display:grid;gap:16px;min-width:0}
+#faixas,#credito{scroll-margin-top:88px}
+
+/* Section heading */
+.card-h{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:800;letter-spacing:-.01em;color:var(--navy);
+  padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tag{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:8px;
+  background:var(--emerald-soft);color:#067a54;font-weight:800;font-size:.72rem;flex:0 0 auto}
+.card-b{padding:0}
+
+/* Form */
+label{display:block;font-size:.76rem;font-weight:700;color:var(--navy);margin:16px 0 6px}
+label:first-child{margin-top:0}
+input[type=text]{width:100%;height:42px;border:1.5px solid var(--line);border-radius:9px;background:#fcfdff;
+  padding:0 12px;font-size:.9rem;font-weight:600;transition:border-color .18s,box-shadow .18s,background .18s}
+input[type=text]:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+input.hl{font-weight:700;color:var(--navy)}
+input[readonly]{background:#f4f7fb;color:var(--ink);font-weight:700}
+.hint{font-size:.78rem;color:var(--muted);margin-top:5px;line-height:1.5}
+.hint b{color:var(--navy)}
+
+.pill{display:inline-flex;align-items:center;font-size:.68rem;font-weight:700;padding:5px 10px;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--muted);margin:0 4px 6px 0}
+.pill.on{background:var(--blue-soft);color:var(--blue);border-color:#c7dbfb}
+
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:.78rem;font-weight:600;color:var(--navy);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--emerald);cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button{border:0;border-radius:10px;cursor:pointer;font-weight:700;font-size:.82rem;padding:11px 16px;
+  transition:transform .16s,background .18s,color .18s,border-color .18s,box-shadow .18s}
+button:active{transform:translateY(1px)}
+.btn-ex{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-ex:hover{border-color:var(--blue);color:var(--blue)}
+.btn-print{background:var(--emerald-soft);color:#067a54}
+.btn-print:hover{background:#d5f2e6}
+
+.formula{background:#f7fafd;border-left:3px solid var(--emerald);border-radius:0 9px 9px 0;padding:11px 14px;
+  font-size:.76rem;color:#334155;margin:16px 0 0;line-height:1.7;overflow-wrap:anywhere}
+.formula b{color:var(--navy);font-weight:800}
+.formula.erro{border-left-color:#dc2626;background:#fef2f2;color:#991b1b;font-weight:600}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{background:#f7fafd;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi strong{display:block;font-size:.84rem;margin-top:2px;letter-spacing:-.01em}
+.kpi.ef{background:var(--emerald-soft);border-color:#c7ecd9}
+.kpi.ef strong{color:#067a54}
+.blue{color:var(--blue);font-weight:800}
+
+/* Tables */
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:.78rem}
+th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;
+  padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:not(:first-child),td:not(:first-child){text-align:right}
+td{padding:8px 6px;border-bottom:1px solid #f0f4f9;background:transparent}
+td:first-child{white-space:nowrap}
+td.l{text-align:left;font-weight:600;white-space:normal}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.atual td{background:var(--emerald-soft);font-weight:700}
+tr.atual td:first-child{color:#067a54}
+
+.subcard{background:#f7fafd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.subcard .card-h{font-size:.72rem;margin-bottom:6px;padding-bottom:8px}
+.subcard .card-h .tag{min-width:22px;height:22px;font-size:.64rem}
+
+.total-das{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:radial-gradient(420px 200px at 100% 0%,rgba(52,211,153,.28),transparent 70%),linear-gradient(135deg,#0a1c35,#133563);
+  color:#fff;border-radius:14px;padding:18px 20px;margin-top:16px;box-shadow:var(--shadow)}
+.total-das::after{content:'';position:absolute;right:-46px;bottom:-90px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,255,255,.05)}
+.total-das span:first-child{position:relative;z-index:1;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a7f3d0;max-width:62%}
+.total-das span:last-child{position:relative;z-index:1;font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+
+/* Crédito */
+.credito-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.cred-val{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--emerald-soft);border:1px solid #c7ecd9;border-radius:12px;padding:13px 16px;margin-top:14px;font-weight:700}
+.cred-val span:first-child{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#067a54;max-width:62%}
+.cred-val span:last-child{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:#045c3f}
+.obs{background:#f7fafd;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:.76rem;color:var(--muted);margin-top:12px;line-height:1.55}
+.btn-copy{background:var(--emerald-soft);color:#067a54;border-radius:10px;padding:9px 13px;font-size:.74rem;font-weight:700;margin-top:10px;white-space:nowrap}
+.btn-copy:hover{background:#d5f2e6}
+
+/* Nota legal */
+.foot{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);
+  padding:18px 20px;margin-top:22px;font-size:.72rem;color:var(--muted);line-height:1.7}
+.foot b{color:var(--navy)}
+
+/* Footer */
+.footer{background:var(--navy);color:rgba(255,255,255,.7);padding:38px 0;margin-top:30px}
+.footer-inner{display:flex;justify-content:space-between;gap:34px;align-items:flex-start}
+.footer .brand-text{color:#fff}
+.footer-brand{margin-right:0}
+.footer .brand-mark{box-shadow:none}
+.footer p{font-size:.75rem;max-width:560px;margin-top:8px}
+.footer-meta{text-align:right;font-size:.72rem !important;line-height:1.6}
+
+/* Responsivo */
+@media(max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .entrada{position:static}
+  .nav{display:none}
+  .coluna{grid-template-columns:1fr 1fr;align-items:start}
+  .coluna .panel:first-child,.coluna .panel:last-child{grid-column:1 / -1}
+}
+@media(max-width:760px){
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:34px 0 84px;border-radius:0 0 24px 24px}
+  .hero-stats{gap:16px 28px}
+  .layout{margin-top:-46px}
+  .panel{padding:20px}
+  .badge-ano{display:none}
+  .coluna{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .credito-grid{grid-template-columns:1fr}
+  .footer-inner{flex-direction:column}
+  .footer-meta{text-align:left}
+}
+@media(max-width:640px){
+  .hero h1{font-size:1.5rem}
+  .hero-sub{font-size:.84rem}
+  input[type=text]{height:46px;font-size:16px}
+  .btnrow{flex-direction:column}
+  .btnrow button,.btn-copy{width:100%;min-height:44px}
+  .card-h{font-size:.82rem}
+  .total-das span:first-child{max-width:100%}
+  table{font-size:.74rem}
+  th{padding:7px 5px}
+  td{padding:7px 5px}
+  .tscroll table{min-width:520px}
+  .tscroll.t2 table{min-width:420px}
+  .obs,.foot{font-size:.72rem}
+  .formula{font-size:.72rem}
+}
+@media(max-width:460px){
+  .kpis{grid-template-columns:1fr 1fr}
+}
+.print-only{display:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none !important;scroll-behavior:auto !important}
+}
+@media print{
+  @page{margin:10mm}
+  body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.hero,.footer,.btnrow,.btn-copy{display:none !important}
+  .print-only{display:block;margin-bottom:10px;font-size:13px;color:#000}
+  .wrap{width:100%}
+  .layout{display:block;margin:0;padding:0}
+  .panel{box-shadow:none;border:0;padding:0}
+  .coluna{display:block}
+  .coluna .panel{margin-top:14px}
+  .tscroll{overflow:visible}
+  .tscroll table{min-width:0}
+  .subcard,.panel{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#topo">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M10.5 12.5h11v9.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z"/><path d="M13 12.5V11a3 3 0 0 1 6 0v1.5"/><path d="M16 21.5v-5M13.9 18.4 16 16.3l2.1 2.1"/></svg>
+      </span>
+      <span class="brand-text">Anexo<strong>I</strong></span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#calcular">Calculadora</a>
+      <a href="#credito">Crédito de ICMS</a>
+      <a href="#faixas">Faixas e repartição</a>
+      <a href="https://silvioalbqrq.github.io/portal-fiscal/">← HubFiscal</a>
+    </nav>
+    <span class="badge-ano">Comércio · LC 123/2006</span>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Simples Nacional · Anexo I · Comércio</p>
+      <h1>DAS do comércio e <span>crédito de ICMS</span> na nota fiscal</h1>
+      <p class="hero-sub">Informe a RBT12 do mês anterior e veja o DAS do comércio (Anexo I), a repartição dos tributos e o crédito de ICMS da nota fiscal para empresa do regime normal — Lucro Real ou Presumido (art. 23 da LC 123/2006).</p>
+      <div class="hero-stats">
+        <div><strong>6</strong><span>faixas do Anexo I</span></div>
+        <div><strong>R$ 4,8 mi</strong><span>teto de faturamento</span></div>
+        <div><strong>100%</strong><span>calculado no navegador</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap print-only"><strong>Anexo I — Comércio · DAS e crédito de ICMS</strong> · simulação<span id="printData"></span></div>
+
+  <section class="wrap layout" id="calcular">
+    <div class="panel entrada">
+      <h2 class="card-h"><span class="tag" aria-hidden="true">L</span> Anexo I — Comércio · DAS (LC 123/2006)</h2>
+      <div class="card-b">
+        <span class="pill on">RBT12 = mês anterior</span> <span class="pill">Digitação manual</span>
+
+        <label for="rbt12">Receita Bruta dos Últimos 12 Meses — RBT12 do mês anterior à emissão — R$</label>
+        <input type="text" id="rbt12" class="hl" inputmode="numeric" placeholder="Ex.: 560.548,70">
+        <div class="hint">Para o <b>crédito da NF</b> use a RBT12 do <b>mês anterior ao da emissão</b>, mesma base do PGDAS-D. Soma dos 12 meses anteriores ao período de apuração.</div>
+
+        <label for="recNormal">Revenda de Mercadorias no mês (sem ST) — R$</label>
+        <input type="text" id="recNormal" class="hl" inputmode="numeric" placeholder="Ex.: 50.000,00" value="0,00">
+
+        <label for="recST">Revenda de Mercadorias no mês com ICMS/ST — R$</label>
+        <input type="text" id="recST" class="hl" inputmode="numeric" placeholder="Ex.: 10.000,00" value="0,00">
+        <div class="hint">Com ST o ICMS já foi recolhido na cadeia → DAS exclui a parcela do ICMS (art. 13, §1º, XIII).</div>
+
+        <div class="btnrow">
+          <button class="btn-ex" onclick="exemplo()">Exemplo</button>
+          <button class="btn-ex" onclick="limpar()">Limpar</button>
+          <button class="btn-print" onclick="window.print()">Imprimir</button>
+        </div>
+
+        <div class="formula" id="memoria"></div>
+
+        <div class="kpis">
+          <div class="kpi"><small>Faixa</small><strong id="kFaixa">—</strong></div>
+          <div class="kpi"><small>Alíquota nominal</small><strong id="kAliq">—</strong></div>
+          <div class="kpi"><small>Valor a deduzir</small><strong id="kPD">—</strong></div>
+          <div class="kpi ef"><small>Alíquota efetiva</small><strong id="kEf">—</strong></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><small>Efetiva sem ICMS (ST)</small><strong id="kEfST">—</strong></div>
+          <div class="kpi"><small>% ICMS faixa</small><strong id="kICMS">—</strong></div>
+          <div class="kpi"><small>Alíquota crédito NF</small><strong id="kCredAliq" class="blue">—</strong></div>
+          <div class="kpi"><small>Teto Anexo I</small><strong>R$ 4,8 MI</strong></div>
+        </div>
+
+        <div class="subcard">
+          <h3 class="card-h"><span class="tag" aria-hidden="true">D</span> Receita × Alíquota efetiva = DAS do mês</h3>
+          <div class="tscroll t2"><table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Receita</th><th scope="col">Alíquota</th><th scope="col">DAS</th></tr></thead>
+            <tbody>
+              <tr><td class="l">Revenda s/ ST</td><td class="n" id="tRecN">—</td><td class="n" id="tAliqN">—</td><td class="n" id="tDasN">—</td></tr>
+              <tr><td class="l">Revenda c/ ST</td><td class="n" id="tRecS">—</td><td class="n" id="tAliqS">—</td><td class="n" id="tDasS">—</td></tr>
+              <tr style="font-weight:800"><td class="l" colspan="3" style="text-align:right">TOTAL DO MÊS</td><td class="n" id="tDasT">—</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <div class="total-das"><span>VALOR DO DAS — SIMPLES NACIONAL</span><span id="dasTotal" aria-live="polite">—</span></div>
+      </div>
+    </div>
+
+    <div class="coluna">
+      <div class="panel" id="credito">
+        <h2 class="card-h"><span class="tag" aria-hidden="true">C</span> Crédito de ICMS na NF — art. 23 LC 123/2006</h2>
+        <div class="card-b">
+          <div class="hint">Emitente Simples → destinatário Lucro Real/Presumido (regime normal do ICMS), mercadoria para <b>comercialização ou industrialização</b>. Usa a <b>mesma RBT12 do mês anterior</b> acima. Alíquota do crédito preenchida automaticamente.</div>
+          <label class="check"><input type="checkbox" id="nfST"> Venda com ICMS/ST — não gera crédito do art. 23</label>
+          <div class="credito-grid">
+            <div>
+              <label for="valorNF">Valor da nota fiscal (receita da NF) — R$</label>
+              <input type="text" id="valorNF" class="hl" inputmode="numeric" placeholder="Ex.: 5.780,00" value="5.780,00">
+            </div>
+            <div>
+              <label for="aliqCredito">Alíquota do crédito (automática) — %</label>
+              <input type="text" id="aliqCredito" readonly tabindex="-1">
+            </div>
+          </div>
+          <div class="cred-val"><span>VALOR DO CRÉDITO DE ICMS</span><span id="credTotal" aria-live="polite">—</span></div>
+          <div class="obs" id="obsNF"></div>
+          <button class="btn-copy" onclick="copiarObs()">Copiar texto p/ Inf. Complementares</button>
+          <div class="hint" id="credAviso"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="faixas">
+        <h2 class="card-h"><span class="tag" aria-hidden="true">F</span> Faixas · Alíquota · Valor a deduzir — RBT12</h2>
+        <div class="card-b">
+          <div class="tscroll t2"><table id="tabFaixas">
+            <thead><tr><th scope="col">Faixa</th><th scope="col">De</th><th scope="col">Até</th><th scope="col">Alíquota</th><th scope="col">Deduzir</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="card-h"><span class="tag" aria-hidden="true">R</span> Repartição dos tributos — Anexo I</h2>
+        <div class="card-b">
+          <div class="tscroll"><table id="tabRep">
+            <thead><tr><th scope="col">Faixa</th><th scope="col">IRPJ</th><th scope="col">CSLL</th><th scope="col">Cofins</th><th scope="col">PIS</th><th scope="col">CPP</th><th scope="col">ICMS</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="card-h"><span class="tag" aria-hidden="true">E</span> Repartição efetiva + valores em R$</h2>
+        <div class="card-b">
+          <div class="hint" id="repInfo"></div>
+          <div class="tscroll"><table id="tabEfet">
+            <thead><tr><th scope="col">Tributo</th><th scope="col">% repart.</th><th scope="col">% efetivo</th><th scope="col">R$ s/ ST</th><th scope="col">R$ c/ ST</th></tr></thead>
+            <tbody></tbody>
+            <tfoot><tr style="font-weight:800"><td class="l">TOTAL</td><td class="n">100,00%</td><td class="n" id="fEf">—</td><td class="n" id="fValN">—</td><td class="n" id="fValS">—</td></tr></tfoot>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="foot">
+      <b>DAS:</b> LC 123/2006, arts. 13, 18 e Anexos (LC 155/2016). Efetiva = [(RBT12 × nominal) − PD] ÷ RBT12. Com ST: efetiva × (1 − %ICMS).
+      <b>Crédito NF:</b> art. 23 da LC 123/2006. Adquirente não optante tem direito a crédito de ICMS limitado ao ICMS efetivamente devido no Simples: <b>NF × (efetiva × %ICMS)</b>, só p/ comercialização/industrialização, com destaque na NF (CSOSN 101) e frase no campo complementar. Sem crédito de IPI/PIS/COFINS. 6ª faixa: ICMS recolhido fora do DAS (art. 13-A) — a NF segue a regra estadual de ICMS, não a alíquota do art. 23. Simulação — confira no PGDAS-D.
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand footer-brand" href="#topo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M10.5 12.5h11v9.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z"/><path d="M13 12.5V11a3 3 0 0 1 6 0v1.5"/><path d="M16 21.5v-5M13.9 18.4 16 16.3l2.1 2.1"/></svg>
+        </span>
+        <span class="brand-text small">Anexo<strong>I</strong></span>
+      </a>
+      <p>Ferramenta de apoio ao cálculo do DAS do comércio e do crédito de ICMS da nota fiscal. Não substitui a orientação de um contador nem o extrato oficial do PGDAS-D.</p>
+    </div>
+    <p class="footer-meta">Cálculo conforme LC 123/2006 e LC 155/2016.<br>Nenhum dado do contribuinte é transmitido.</p>
+  </div>
+</footer>
+
+<script>
+const FAIXAS = [
+  {n:"1ª", de:0,          ate:180000,    aliq:0.04,  pd:0,      rep:{IRPJ:0.055, CSLL:0.035, Cofins:0.1274, PIS:0.0276, CPP:0.415, ICMS:0.34}},
+  {n:"2ª", de:180000.01,  ate:360000,    aliq:0.073, pd:5940,    rep:{IRPJ:0.055, CSLL:0.035, Cofins:0.1274, PIS:0.0276, CPP:0.415, ICMS:0.34}},
+  {n:"3ª", de:360000.01,  ate:720000,    aliq:0.095, pd:13860,   rep:{IRPJ:0.055, CSLL:0.035, Cofins:0.1274, PIS:0.0276, CPP:0.42,  ICMS:0.335}},
+  {n:"4ª", de:720000.01,  ate:1800000,   aliq:0.107, pd:22500,   rep:{IRPJ:0.055, CSLL:0.035, Cofins:0.1274, PIS:0.0276, CPP:0.42,  ICMS:0.335}},
+  {n:"5ª", de:1800000.01, ate:3600000,   aliq:0.143, pd:87300,   rep:{IRPJ:0.055, CSLL:0.035, Cofins:0.1274, PIS:0.0276, CPP:0.42,  ICMS:0.335}},
+  {n:"6ª", de:3600000.01, ate:4800000,   aliq:0.19,  pd:378000,  rep:{IRPJ:0.135, CSLL:0.10,  Cofins:0.2827, PIS:0.0613, CPP:0.421, ICMS:0}},
+];
+const TRIBUTOS = ["IRPJ","CSLL","Cofins","PIS","CPP","ICMS"];
+const $=id=>document.getElementById(id);
+function parseBR(s){
+  s=String(s||"").replace(/[^\d,.\-]/g,"").trim();
+  if(!s) return 0;
+  if(s.indexOf(",")>=0){ s=s.replace(/\./g,"").replace(",","."); }
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)){ s=s.replace(/\./g,""); }
+  const v=parseFloat(s); return isNaN(v)?0:v;
+}
+function fmtBRL(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function fmtPct(v,dec=5){ return (v*100).toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec})+"%"; }
+function fmtNum(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function maskNum(el){
+  const d=el.value.replace(/\D/g,"");
+  const n=Math.min(parseInt(d,10)||0,480000000); // teto R$ 4,8 mi
+  el.value=d?(n/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}):"";
+  el.dataset.real=String(n/100); // estado do campo; não relê a máscara
+}
+["rbt12","recNormal","recST","valorNF"].forEach(id=>{
+  const el=$(id);
+  el.dataset.real="0";
+  el.addEventListener("input",()=>{
+    maskNum(el);
+    // cursor preso ao fim: clicar no meio não faz o próximo dígito entrar antes da vírgula
+    el.setSelectionRange(el.value.length,el.value.length);
+    calcular();
+    // valor escrito por fora (autofill/script) chega sem "input": só um "change" logo depois
+    if(!el.dataset.pend) setTimeout(()=>{ el.dataset.pend=""; maskNum(el); calcular(); },0);
+    el.dataset.pend="1";
+  });
+  el.addEventListener("change",()=>{ if(el.value) maskNum(el); calcular(); });
+  // valor colado de fora (outro sistema, com "R$" ou sem máscara) é lido como número, não como dígitos
+  el.addEventListener("paste",e=>{
+    e.preventDefault();
+    el.value=parseBR(e.clipboardData.getData("text")).toFixed(2);
+    el.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+});
+function buildStatic(){
+  document.querySelector("#tabFaixas tbody").innerHTML=FAIXAS.map((f,i)=>
+    `<tr data-fx="${i}"><td><b class="blue">${f.n}</b></td><td class="n">R$ ${fmtNum(f.de)}</td><td class="n">R$ ${fmtNum(f.ate)}</td><td class="n">${fmtPct(f.aliq,2)}</td><td class="n">R$ ${fmtNum(f.pd)}</td></tr>`).join("");
+  document.querySelector("#tabRep tbody").innerHTML=FAIXAS.map((f,i)=>
+    `<tr data-fx="${i}"><td><b>${f.n}</b></td><td class="n">${fmtPct(f.rep.IRPJ,2)}</td><td class="n">${fmtPct(f.rep.CSLL,2)}</td><td class="n">${fmtPct(f.rep.Cofins,2)}</td><td class="n">${fmtPct(f.rep.PIS,2)}</td><td class="n">${fmtPct(f.rep.CPP,2)}</td><td class="n">${f.rep.ICMS===0?"-":fmtPct(f.rep.ICMS,2)}</td></tr>`).join("");
+}
+function marcaFaixa(idx){
+  document.querySelectorAll("#tabFaixas tbody tr, #tabRep tbody tr").forEach(r=>r.classList.toggle("atual",+r.dataset.fx===idx));
+}
+function faixaDe(rbt){ for(let i=0;i<FAIXAS.length;i++){ if(rbt<=FAIXAS[i].ate) return i; } return -1; }
+async function copiarObs(){
+  const t=$("obsNF").textContent;
+  if(!t) return;
+  const btn=document.querySelector(".btn-copy"), rotulo="Copiar texto p/ Inf. Complementares";
+  let ok=false;
+  try{ await navigator.clipboard.writeText(t); ok=true; }
+  catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=t; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ ok=document.execCommand("copy"); }catch(e2){ ok=false; }
+    ta.remove();
+  }
+  btn.textContent=ok?"Copiado!":"Não foi possível copiar";
+  setTimeout(()=>{btn.textContent=rotulo},1800);
+}
+function bloquear(msg){
+  ["kFaixa","kAliq","kPD","kEf","kEfST","kICMS","kCredAliq",
+   "tRecN","tAliqN","tDasN","tRecS","tAliqS","tDasS","tDasT",
+   "dasTotal","credTotal","fEf","fValN","fValS"].forEach(id=>$(id).textContent="—");
+  $("memoria").className="formula erro";
+  $("memoria").textContent=msg;
+  $("aliqCredito").value="";
+  $("obsNF").textContent="";
+  $("credAviso").textContent="Informe uma RBT12 válida para calcular o crédito.";
+  $("repInfo").textContent="";
+  document.querySelector("#tabEfet tbody").innerHTML="";
+  document.querySelector(".btn-copy").disabled=true;
+  marcaFaixa(-1);
+}
+function val(id){ const el=$(id); return el.dataset.real===undefined?0:+el.dataset.real; }
+function calcular(){
+  const rbt=val("rbt12");
+  const recN=val("recNormal");
+  const recS=val("recST");
+  const vNF=val("valorNF");
+  const vendaST=$("nfST").checked;
+  $("rbt12").removeAttribute("aria-invalid");
+  if(rbt<=0){
+    bloquear("Informe a RBT12 do mês anterior à emissão (soma dos 12 meses anteriores). Sem ela não há alíquota efetiva.");
+    $("rbt12").setAttribute("aria-invalid","true"); return;
+  }
+  const idx=faixaDe(rbt);
+  if(idx<0){
+    bloquear("RBT12 acima de R$ 4.800.000,00: a empresa está fora do Simples Nacional e não há DAS a calcular. Confira o valor.");
+    $("rbt12").setAttribute("aria-invalid","true"); return;
+  }
+  const f=FAIXAS[idx];
+  const aliqEf=Math.max(0,(rbt*f.aliq-f.pd)/rbt);
+  const aliqEfST=aliqEf*(1-f.rep.ICMS);
+  const aliqCred=aliqEf*f.rep.ICMS;
+  const dasN=recN*aliqEf, dasS=recS*aliqEfST, dasT=dasN+dasS;
+  const vCred=vNF*aliqCred;
+  const semCredito=f.rep.ICMS===0||vendaST||vNF<=0;
+
+  $("kFaixa").textContent=f.n;
+  $("kAliq").textContent=fmtPct(f.aliq,2);
+  $("kPD").textContent=fmtBRL(f.pd);
+  $("kEf").textContent=fmtPct(aliqEf,5);
+  $("kEfST").textContent=fmtPct(aliqEfST,5);
+  $("kICMS").textContent=f.rep.ICMS===0?"— (0%)":fmtPct(f.rep.ICMS,2);
+  $("kCredAliq").textContent=fmtPct(aliqCred,4);
+  marcaFaixa(idx);
+
+  let mem=`Alíquota efetiva (${f.n} faixa, RBT12 do mês anterior): (R$ ${fmtNum(rbt)} × ${fmtPct(f.aliq,2)} − R$ ${fmtNum(f.pd)}) ÷ R$ ${fmtNum(rbt)} = <b>${fmtPct(aliqEf,5)}</b>`+
+    `<br>Sem ICMS p/ ST: ${fmtPct(aliqEf,5)} × (1 − ${f.rep.ICMS===0?"0%":fmtPct(f.rep.ICMS,2)}) = <b>${fmtPct(aliqEfST,5)}</b>`;
+  if(!semCredito) mem+=`<br>Crédito NF: ${fmtBRL(vNF)} × ${fmtPct(aliqCred,4)} = <b>${fmtBRL(vCred)}</b>`;
+  $("memoria").className="formula";
+  $("memoria").innerHTML=mem;
+
+  $("tRecN").textContent=fmtBRL(recN);
+  $("tRecS").textContent=fmtBRL(recS);
+  $("tAliqN").textContent=fmtPct(aliqEf,5);
+  $("tAliqS").textContent=fmtPct(aliqEfST,5);
+  $("tDasN").textContent=fmtBRL(dasN);
+  $("tDasS").textContent=fmtBRL(dasS);
+  $("tDasT").textContent=fmtBRL(dasT);
+  $("dasTotal").textContent=fmtBRL(dasT);
+
+  const btn=document.querySelector(".btn-copy");
+  if(semCredito){
+    $("aliqCredito").value="";
+    $("credTotal").textContent="—";
+    $("obsNF").textContent="";
+    btn.disabled=true;
+    $("credAviso").textContent = f.rep.ICMS===0
+      ? "6ª faixa: ICMS recolhido fora do DAS (art. 13-A). A NF segue a regra estadual de ICMS — não use a alíquota do art. 23."
+      : vendaST
+        ? "Venda com ICMS/ST: o ICMS não é devido no DAS nesta operação — sem crédito do art. 23."
+        : "Informe o valor da NF para calcular o crédito.";
+  } else {
+    $("aliqCredito").value=fmtPct(aliqCred,4);
+    $("credTotal").textContent=fmtBRL(vCred);
+    $("obsNF").textContent=`Permite o aproveitamento do crédito de ICMS no valor de ${fmtBRL(vCred)} correspondente à alíquota de ${fmtPct(aliqCred,4)}, nos termos do art. 23 da LC 123/2006.`;
+    btn.disabled=false;
+    $("credAviso").textContent="Na NF use CSOSN 101 e informe base, alíquota e valor acima. Válido só p/ comercialização/industrialização.";
+  }
+
+  $("repInfo").textContent=`Faixa ${f.n} — efetivo = efetiva (${fmtPct(aliqEf,5)}) × % repartição. Com ST o ICMS é zero no DAS.`;
+  let totN=0,totS=0;
+  document.querySelector("#tabEfet tbody").innerHTML=TRIBUTOS.map(t=>{
+    const pr=f.rep[t], peN=aliqEf*pr, vN=recN*peN, vS=(t==="ICMS")?0:recS*peN;
+    totN+=vN; totS+=vS;
+    return `<tr><td class="l"><b>${t==="PIS"?"PIS/Pasep":t}</b></td><td class="n">${(t==="ICMS"&&pr===0)?"—":fmtPct(pr,2)}</td><td class="n">${fmtPct(peN,6)}</td><td class="n">${fmtBRL(vN)}</td><td class="n">${t==="ICMS"?fmtBRL(0)+" (ST)":fmtBRL(vS)}</td></tr>`;
+  }).join("");
+  $("fEf").textContent=fmtPct(aliqEf,5);
+  $("fValN").textContent=fmtBRL(totN);
+  $("fValS").textContent=fmtBRL(totS);
+}
+function exemplo(){
+  [["rbt12",560548.7],["recNormal",50000],["recST",10000],["valorNF",5780]].forEach(([id,v])=>{
+    const el=$(id); el.dataset.real=String(v);
+    el.value=v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  });
+  $("nfST").checked=false;
+  calcular();
+}
+function limpar(){
+  ["rbt12","recNormal","recST","valorNF"].forEach(id=>{ $(id).dataset.real="0"; $(id).value=""; });
+  $("nfST").checked=false;
+  calcular();
+}
+if(location.search.indexOf("test")>=0){  const ok=(c,m)=>{ if(!c) console.error("FALHOU: "+m); };
+  ok(faixaDe(180000)===0 && faixaDe(180000.01)===1,"faixa 180k");
+  ok(faixaDe(360000)===1 && faixaDe(360000.01)===2,"faixa 360k");
+  ok(faixaDe(720000)===2 && faixaDe(720000.01)===3,"faixa 720k");
+  ok(faixaDe(1800000)===3 && faixaDe(1800000.01)===4,"faixa 1,8m");
+  ok(faixaDe(3600000)===4 && faixaDe(3600000.01)===5,"faixa 3,6m");
+  ok(faixaDe(4800000)===5 && faixaDe(4800000.01)===-1,"teto 4,8m");
+  ok(Math.abs(parseBR("560.548")-560548)<1e-9 && Math.abs(parseBR("1.234,56")-1234.56)<1e-9,"parseBR");
+  ok(parseBR("4.800.000,00")===4800000,"parseBR teto");
+  ok(parseBR("560.548")!==parseBR("560,548"),"máscara não colide com valor real");
+  ok(FAIXAS[5].rep.ICMS===0,"6ª faixa sem ICMS no DAS");
+  const ef=(560548.70*0.095-13860)/560548.70;
+  ok(Math.abs(ef*0.335-0.023542)<1e-6,"crédito 2,3542%");
+  console.log("autoteste concluído");
+}
+buildStatic();
+calcular();
+$("nfST").addEventListener("change",calcular);
+$("printData").textContent=" — "+new Date().toLocaleDateString("pt-BR");
+</script>
+</body>
+</html>
