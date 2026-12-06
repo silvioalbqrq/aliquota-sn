@@ -306,9 +306,9 @@
     html +=   '<div class="pa"><span>Período de apuração</span>' + esc(d.pa || '—') + '</div>';
     html += '</div>';
 
-    html += '<div class="tabs-ano" role="tablist" aria-label="Tributos por ano">' +
-      '<button class="tab-ano' + (anoCalc === d.ano ? ' is-active' : '') + '" role="tab" data-ano="' + d.ano + '" aria-selected="' + (anoCalc === d.ano ? 'true' : 'false') + '">' + d.ano + ' — tabela do extrato</button>' +
-      '<button class="tab-ano' + (anoCalc === 2027 ? ' is-active' : '') + '" role="tab" data-ano="2027" aria-selected="' + (anoCalc === 2027 ? 'true' : 'false') + '">2027–2028 — CBS/IBS</button>' +
+    html += '<div class="tabs-ano" role="group" aria-label="Tributos por ano">' +
+      '<button class="tab-ano' + (anoCalc === d.ano ? ' is-active' : '') + '" type="button" data-ano="' + d.ano + '" aria-pressed="' + (anoCalc === d.ano ? 'true' : 'false') + '">' + d.ano + ' — tabela do extrato</button>' +
+      '<button class="tab-ano' + (anoCalc === 2027 ? ' is-active' : '') + '" type="button" data-ano="2027" aria-pressed="' + (anoCalc === 2027 ? 'true' : 'false') + '">2027–2028 — CBS/IBS</button>' +
       '</div>';
 
     if (anoCalc !== d.ano) {
@@ -564,7 +564,7 @@
     if (pdfjsCarregando) return pdfjsCarregando;
     pdfjsCarregando = new Promise(function (resolve, reject) {
       var script = document.createElement('script');
-      script.src = 'pdf.min.js?v=7';
+      script.src = 'pdf.min.js?v=12';
       script.onload = resolve;
       script.onerror = function () {
         pdfjsCarregando = null;
@@ -618,9 +618,64 @@
       var ativo = tab.dataset.tab === modo;
       tab.classList.toggle('is-active', ativo);
       tab.setAttribute('aria-selected', ativo ? 'true' : 'false');
+      tab.tabIndex = ativo ? 0 : -1;
     });
     $('painel-pdf').hidden = modo !== 'pdf';
     $('painel-manual').hidden = modo !== 'manual';
+  }
+
+  /* Navegação por setas nas abas (padrão ARIA tabs): ←/→, Home e End. */
+  function configurarTabsTeclado() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var lista = tabs[0] && tabs[0].parentElement;
+    if (!lista) return;
+    lista.addEventListener('keydown', function (evento) {
+      var atual = tabs.indexOf(document.activeElement);
+      if (atual < 0) return;
+      var destino = null;
+      if (evento.key === 'ArrowRight' || evento.key === 'ArrowLeft') {
+        var passo = evento.key === 'ArrowRight' ? 1 : -1;
+        destino = (atual + passo + tabs.length) % tabs.length;
+      } else if (evento.key === 'Home') {
+        destino = 0;
+      } else if (evento.key === 'End') {
+        destino = tabs.length - 1;
+      }
+      if (destino === null) return;
+      evento.preventDefault();
+      var alvo = tabs[destino];
+      ativarAba(alvo.dataset.tab);
+      alvo.focus();
+    });
+  }
+
+  /* Menu de navegação do celular: popover nativo + links que fecham o menu. */
+  function configurarMenuMobile() {
+    var botao = $('menu-button');
+    var menu = $('menu-mobile');
+    if (!botao || !menu) return;
+
+    function sincronizar() {
+      botao.setAttribute('aria-expanded', menu.matches(':popover-open') ? 'true' : 'false');
+    }
+
+    menu.addEventListener('toggle', sincronizar);
+    menu.addEventListener('click', function (evento) {
+      if (!evento.target.closest('a')) return;
+      if (menu.matches(':popover-open') && typeof menu.hidePopover === 'function') menu.hidePopover();
+    });
+  }
+
+  function marcarCampoInvalido(campo, mensagemEl) {
+    campo.setAttribute('aria-invalid', 'true');
+    campo.setAttribute('aria-describedby', mensagemEl.id);
+  }
+
+  function limparErrosFormulario(mensagemEl) {
+    document.querySelectorAll('#form-manual [aria-invalid="true"]').forEach(function (campo) {
+      campo.removeAttribute('aria-invalid');
+      if (campo.getAttribute('aria-describedby') === mensagemEl.id) campo.removeAttribute('aria-describedby');
+    });
   }
 
   function configurarFormulario() {
@@ -685,6 +740,7 @@
     $('form-manual').addEventListener('submit', function (evento) {
       evento.preventDefault();
       var erroEl = $('form-erro');
+      limparErrosFormulario(erroEl);
       erroEl.hidden = true;
 
       var ano = Number($('ano').value);
@@ -705,9 +761,15 @@
         baseProporcional = rpa * 12;
       }
 
-      function falhar(mensagem) {
+      function falhar(mensagem, campo) {
         erroEl.textContent = mensagem;
         erroEl.hidden = false;
+        if (campo) {
+          marcarCampoInvalido(campo, erroEl);
+          campo.focus();
+        } else {
+          erroEl.focus();
+        }
         renderErro(mensagem);
       }
 
@@ -725,14 +787,14 @@
           baseProporcional = TABELAS.rbt12pDaMedia(lista.valores);
         }
       }
-      if (erroHistorico) { falhar(erroHistorico); return; }
+      if (erroHistorico) { falhar(erroHistorico, $('receitas-historicas')); return; }
 
       var precisaRBT12 = !inicio || (ano <= 2026 ? mesInicio >= 13 : mesInicio >= 14);
       var precisaBaseProporcional = inicio && (ano <= 2026 ? mesInicio <= 12 && !(mesInicio === 1 && baseProporcional > 0) : mesInicio >= 3 && mesInicio <= 13);
-      if (precisaRBT12 && rbt12 <= 0) { falhar('Informe a RBT12 normal do período.'); return; }
-      if (precisaBaseProporcional && baseProporcional <= 0) { falhar('Informe a base proporcionalizada (RBT12p) indicada pelo PGDAS-D para este mês.'); return; }
-      if (!inicio && rbt12 <= 0) { falhar('Informe a RBT12 — a receita bruta de referência para o cálculo.'); return; }
-      if (base === 'R' && fator <= 0) { falhar('Informe o Fator R para definir entre Anexo III e Anexo V.'); return; }
+      if (precisaRBT12 && rbt12 <= 0) { falhar('Informe a RBT12 normal do período.', $('rbt12')); return; }
+      if (precisaBaseProporcional && baseProporcional <= 0) { falhar('Informe a base proporcionalizada (RBT12p) indicada pelo PGDAS-D para este mês.', $('receitas-historicas').value.trim() ? $('receitas-historicas') : $('rbt12p')); return; }
+      if (!inicio && rbt12 <= 0) { falhar('Informe a RBT12 — a receita bruta de referência para o cálculo.', $('rbt12')); return; }
+      if (base === 'R' && fator <= 0) { falhar('Informe o Fator R para definir entre Anexo III e Anexo V.', $('fator')); return; }
 
       var anexo = base === 'R' ? (fator >= 28 ? 'III' : 'V') : base;
 
@@ -788,6 +850,8 @@
         atualizar();
       });
     });
+    configurarTabsTeclado();
+    configurarMenuMobile();
 
     var dropzone = $('dropzone');
     var arquivo = $('arquivo');
