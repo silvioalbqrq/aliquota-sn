@@ -64,12 +64,21 @@ worker; por isso o servidor local é o caminho recomendado.
 | Período de apuração | Tabela |
 | --- | --- |
 | Até 2026 | LC 123/2006, Anexos I a V |
-| 2027 e 2028 | Resolução CGSN 196/2026, com CBS e IBS na partilha |
+| Jan. e fev./2027 | Tributos atuais até 28/02/2027; composição do DAS a confirmar |
+| A partir de 01/03/2027 (2027 e 2028) | Cobrança de CBS/IBS; Resolução CGSN 196/2026, com CBS e IBS na partilha |
 | 2029 em diante | Ainda não incluído — a ferramenta mostra um aviso |
 
 Em 2027–2028, o modo **Simples híbrido** separa a parcela que permanece no DAS
 da parcela de IBS/CBS recolhida fora. O valor do campo segue a alíquota nominal
 da faixa; a tela mostra também a carga total e a parcela que fica no DAS.
+
+Atualizado em 29/12/2026: em janeiro e fevereiro de 2027 valem os tributos
+atuais, até 28/02/2027; a cobrança de CBS/IBS começa só em 01/03/2027. No
+Simples puro (sem regime regular de IBS/CBS), não há destaque obrigatório de
+CBS/IBS até 28/02/2027. A composição do DAS de janeiro e fevereiro de 2027
+ainda está a confirmar em ato complementar. As alíquotas de CBS de 10,4% e
+IBS de 0,1% para 2027 (Resolução do Senado nº 61/2026) não são a alíquota do
+DAS no Simples puro.
 
 O início de atividade segue períodos diferentes: até 2026, a base proporcionalizada
 é usada até o 12º mês e a RBT12 normal a partir do 13º; em 2027–2028, aplica-se
