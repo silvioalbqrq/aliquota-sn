@@ -313,7 +313,7 @@
 
     if (anoCalc !== d.ano) {
       html += '<div class="alerta alerta-info">' + ICONE_ALERTA_CIRC +
-        '<div><strong>Projeção 2027–2028 (Res. CGSN 196/2026).</strong> PIS/Pasep e COFINS são extintos; a mesma carga passa a CBS (17,95%) e IBS (0,20%). A alíquota nominal não muda. Atualizado em 29/12/2026: em jan./fev. de 2027 valem os tributos atuais até 28/02/2027 e a cobrança de CBS/IBS começa só em 01/03/2027; no Simples puro, sem destaque obrigatório até 28/02/2027. A composição do DAS de jan./fev. de 2027 está a confirmar.</div></div>';
+        '<div><strong>Projeção 2027–2028 (Res. CGSN 196/2026).</strong> PIS/Pasep e COFINS são extintos; a mesma carga passa a CBS (17,95%) e IBS (0,20%). A alíquota nominal não muda. Atualizado em 30/12/2026: em jan./fev. de 2027 valem os tributos atuais até 28/02/2027 e a cobrança de CBS/IBS começa só em 01/03/2027; no Simples puro, sem destaque obrigatório até 28/02/2027. Pela Resolução CGSN nº 200/2026, o DAS de jan./fev. de 2027 é apurado pela tributação em vigor em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem parcela de IBS/CBS nesse bimestre.</div></div>';
     }
 
     html += '<div class="chips">';

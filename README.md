@@ -64,7 +64,7 @@ worker; por isso o servidor local é o caminho recomendado.
 | Período de apuração | Tabela |
 | --- | --- |
 | Até 2026 | LC 123/2006, Anexos I a V |
-| Jan. e fev./2027 | Tributos atuais até 28/02/2027; composição do DAS a confirmar |
+| Jan. e fev./2027 | Tributos atuais até 28/02/2027; DAS pela tributação em vigor em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem parcela de IBS/CBS — Resolução CGSN nº 200/2026 |
 | A partir de 01/03/2027 (2027 e 2028) | Cobrança de CBS/IBS; Resolução CGSN 196/2026, com CBS e IBS na partilha |
 | 2029 em diante | Ainda não incluído — a ferramenta mostra um aviso |
 
@@ -72,11 +72,15 @@ Em 2027–2028, o modo **Simples híbrido** separa a parcela que permanece no DA
 da parcela de IBS/CBS recolhida fora. O valor do campo segue a alíquota nominal
 da faixa; a tela mostra também a carga total e a parcela que fica no DAS.
 
-Atualizado em 29/12/2026: em janeiro e fevereiro de 2027 valem os tributos
+Atualizado em 30/12/2026: em janeiro e fevereiro de 2027 valem os tributos
 atuais, até 28/02/2027; a cobrança de CBS/IBS começa só em 01/03/2027. No
 Simples puro (sem regime regular de IBS/CBS), não há destaque obrigatório de
-CBS/IBS até 28/02/2027. A composição do DAS de janeiro e fevereiro de 2027
-ainda está a confirmar em ato complementar. As alíquotas de CBS de 10,4% e
+CBS/IBS até 28/02/2027. A Resolução CGSN nº 200/2026 suspende de 01/01 a
+28/02/2027 os dispositivos de IBS/CBS das Resoluções CGSN nº 186, 190, 196 e
+199/2026: o DAS de janeiro e fevereiro de 2027 é apurado pela tributação em
+vigor em 31/12/2026 (Anexos I a V da Resolução CGSN nº 140/2018), sem
+apuração nem parcela de IBS/CBS nesse bimestre; a virada ocorre em
+01/03/2027. As alíquotas de CBS de 10,4% e
 IBS de 0,1% para 2027 (Resolução do Senado nº 61/2026) não são a alíquota do
 DAS no Simples puro.
 
